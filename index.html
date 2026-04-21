@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPK My UNILA — Navbar v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════════
+   myUnila Brand Guidelines — Official Tokens
+   Source: https://my.unila.ac.id/brand
+═══════════════════════════════════════════════ */
+:root {
+  /* ── BRAND — Official myUnila palette ── */
+  --myunila:        #0B5EA8;  /* DEFAULT / 500 */
+  --myunila-50:     #E6F2FA;
+  --myunila-100:    #CCE5F5;
+  --myunila-200:    #99CBEB;
+  --myunila-300:    #66B1E1;
+  --myunila-400:    #3397D7;
+  --myunila-500:    #0B5EA8;
+  --myunila-600:    #094B86;
+  --myunila-700:    #073864;
+  --myunila-800:    #052542;
+  --myunila-900:    #021220;
+
+  /* Alias for backward compatibility inside this file */
+  --brand:        var(--myunila);
+  --brand-50:     var(--myunila-50);
+  --brand-100:    var(--myunila-100);
+  --brand-700:    var(--myunila-700);
+
+  /* ── OFFICIAL GRADIENTS ── */
+  --grad-blue-modern: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #1e40af 100%);
+  --grad-ocean:       linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+  --grad-sky:         linear-gradient(135deg, #0ea5e9 0%, #0284c7 50%, #0369a1 100%);
+  --grad-myunila:     linear-gradient(135deg, #0B5EA8 0%, #073864 100%);
+
+  /* Semantic */
+  --success:      #059669;
+  --success-bg:   #D1FAE5;
+  --warning:      #D97706;
+  --warning-bg:   #FEF3C7;
+  --danger:       #DC2626;
+  --danger-bg:    #FEE2E2;
+  --info:         #2563EB;
+  --info-bg:      #DBEAFE;
+
+  /* Neutral */
+  --white:        #FFFFFF;
+  --gray-50:      #F9FAFB;
+  --gray-100:     #F3F4F6;
+  --gray-200:     #E5E7EB;
+  --gray-400:     #9CA3AF;
+  --gray-500:     #6B7280;
+  --gray-600:     #4B5563;
+  --gray-700:     #374151;
+  --gray-900:     #111827;
+
+  /* Layout — NAVBAR (was sidebar) */
+  --navbar-h:     64px;
+  --subbar-h:     42px;
+  --radius-sm:    6px;
+  --radius-md:    8px;
+  --radius-lg:    12px;
+  --radius-xl:    16px;
+
+  --card-bg:      var(--white);
+  --card-border:  1px solid var(--gray-200);
+  --card-radius:  var(--radius-lg);
+  --card-shadow:  0 1px 2px rgba(0,0,0,.04), 0 2px 8px rgba(0,0,0,.06);
+  --card-pad:     18px 20px;
+  --row-hover:    #EFF6FF;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  background: var(--gray-50);
+  color: var(--gray-900);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════════════
+   TOP NAVBAR — replaces sidebar
+   Uses official myUnila brand
+═══════════════════════════════════════ */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--navbar-h);
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+  box-shadow: 0 1px 4px rgba(0,0,0,.05), 0 2px 12px rgba(11,94,168,.04);
+  display: flex; align-items: center;
+  padding: 0 22px;
+  z-index: 200;
+}
+
+/* Brand zone */
+.navbar-brand {
+  display: flex; align-items: center; gap: 10px;
+  flex-shrink: 0; margin-right: 22px;
+}
+.nb-mark {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--grad-myunila);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 700; color: #fff;
+  box-shadow: 0 4px 12px rgba(11,94,168,.3);
+}
+.nb-name    { font-size: 13.5px; font-weight: 700; color: var(--myunila); line-height: 1.2; }
+.nb-tagline { font-size: 10px; color: var(--gray-400); margin-top: 1px; }
+.navbar-divider { width: 1px; height: 28px; background: var(--gray-200); flex-shrink: 0; margin-right: 18px; }
+
+/* Navigation zone */
+.navbar-nav { display: flex; align-items: center; gap: 2px; flex: 1; }
+
+.nav-link {
+  display: flex; align-items: center; gap: 7px;
+  padding: 8px 13px; border-radius: var(--radius-md);
+  font-size: 12.5px; font-weight: 500; color: var(--gray-600);
+  cursor: pointer; transition: all .15s;
+  white-space: nowrap; user-select: none; position: relative;
+}
+.nav-link:hover { background: var(--myunila-50); color: var(--myunila); }
+.nav-link.active {
+  background: var(--myunila-50); color: var(--myunila); font-weight: 600;
+}
+.nav-link.active::after {
+  content: ''; position: absolute;
+  bottom: -18px; left: 50%; transform: translateX(-50%);
+  width: 28px; height: 3px;
+  background: var(--myunila); border-radius: 3px 3px 0 0;
+}
+.nav-ic { width: 15px; height: 15px; flex-shrink: 0; }
+
+/* Dropdown */
+.nav-dd { position: relative; }
+.nav-dd-trigger {
+  display: flex; align-items: center; gap: 7px;
+  padding: 8px 13px; border-radius: var(--radius-md);
+  font-size: 12.5px; font-weight: 500; color: var(--gray-600);
+  cursor: pointer; transition: all .15s;
+  white-space: nowrap; user-select: none;
+}
+.nav-dd-trigger:hover,
+.nav-dd.open .nav-dd-trigger {
+  background: var(--myunila-50); color: var(--myunila);
+}
+.nav-dd.active-group .nav-dd-trigger {
+  background: var(--myunila-50); color: var(--myunila); font-weight: 600;
+}
+.nav-dd.active-group::after {
+  content: ''; position: absolute;
+  bottom: -18px; left: 50%; transform: translateX(-50%);
+  width: 36px; height: 3px;
+  background: var(--myunila); border-radius: 3px 3px 0 0;
+}
+.nav-caret { width: 11px; height: 11px; transition: transform .2s; flex-shrink: 0; opacity: .7; }
+.nav-dd.open .nav-caret { transform: rotate(180deg); }
+
+.dd-menu {
+  position: absolute; top: calc(100% + 14px); left: 0;
+  min-width: 230px;
+  background: var(--white); border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  box-shadow: 0 10px 32px rgba(0,0,0,.12), 0 4px 12px rgba(11,94,168,.08);
+  padding: 6px;
+  opacity: 0; visibility: hidden;
+  transform: translateY(-6px);
+  transition: all .18s cubic-bezier(.4,0,.2,1);
+  z-index: 300;
+}
+.nav-dd.open .dd-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.dd-head {
+  font-size: 9.5px; font-weight: 700;
+  color: var(--gray-400); text-transform: uppercase; letter-spacing: 1px;
+  padding: 8px 11px 5px;
+}
+.dd-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 11px; border-radius: 8px;
+  font-size: 12.5px; font-weight: 500; color: var(--gray-700);
+  cursor: pointer; transition: all .12s;
+}
+.dd-item:hover  { background: var(--myunila-50); color: var(--myunila); }
+.dd-item.active { background: var(--myunila-50); color: var(--myunila); font-weight: 600; }
+.dd-ic    { width: 14px; height: 14px; flex-shrink: 0; opacity: .75; }
+.dd-badge {
+  margin-left: auto; background: var(--danger); color: #fff;
+  font-size: 9px; font-weight: 700;
+  padding: 1px 6px; border-radius: 20px; animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.55} }
+
+/* Actions zone */
+.navbar-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; margin-left: auto; }
+.nb-btn {
+  width: 34px; height: 34px; border-radius: var(--radius-md);
+  background: var(--gray-100); border: 1px solid var(--gray-200);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--gray-600);
+  transition: all .13s; position: relative; flex-shrink: 0;
+}
+.nb-btn:hover { background: var(--myunila-50); color: var(--myunila); border-color: var(--myunila-100); }
+.n-dot {
+  position: absolute; top: 6px; right: 6px;
+  width: 6px; height: 6px; background: var(--danger);
+  border-radius: 50%; border: 1.5px solid var(--white);
+}
+.tb-sync {
+  display: flex; align-items: center; gap: 5px;
+  padding: 7px 13px; border-radius: var(--radius-md);
+  background: var(--myunila-50); border: 1px solid var(--myunila-100);
+  font-size: 12px; font-weight: 600; color: var(--myunila);
+  cursor: pointer; font-family: 'Poppins', sans-serif; transition: background .13s;
+  white-space: nowrap; flex-shrink: 0;
+}
+.tb-sync:hover { background: var(--myunila-100); }
+.tb-sync.spin svg { animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.tb-user {
+  display: flex; align-items: center; gap: 8px;
+  padding: 3px 10px 3px 3px; border-radius: 22px;
+  background: var(--gray-100); border: 1px solid var(--gray-200);
+  cursor: pointer; transition: background .13s;
+  flex-shrink: 0;
+}
+.tb-user:hover { background: var(--myunila-50); border-color: var(--myunila-100); }
+.u-av {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--grad-myunila); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700;
+}
+.u-name { font-size: 12px; font-weight: 600; color: var(--gray-900); }
+.u-role { font-size: 10px; color: var(--gray-400); }
+
+/* Hamburger */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 7px;
+  border-radius: var(--radius-md);
+  transition: background .13s;
+}
+.hamburger:hover { background: var(--gray-100); }
+.hb-line {
+  width: 22px; height: 2px; background: var(--gray-700);
+  border-radius: 2px; transition: all .25s;
+}
+.hamburger.open .hb-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open .hb-line:nth-child(2) { opacity: 0; }
+.hamburger.open .hb-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ═══════════════════════════════════════
+   SUBBAR — breadcrumb + sync info
+═══════════════════════════════════════ */
+.subbar {
+  position: fixed;
+  top: var(--navbar-h); left: 0; right: 0;
+  height: var(--subbar-h);
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-100);
+  display: flex; align-items: center;
+  padding: 0 22px; gap: 10px;
+  z-index: 100;
+}
+.sb-title { font-size: 14px; font-weight: 700; color: var(--gray-900); }
+.sb-sep   { width: 1px; height: 16px; background: var(--gray-200); margin: 0 4px; }
+.sb-bc    { font-size: 11.5px; color: var(--gray-400); }
+.sb-bc b  { color: var(--myunila); font-weight: 600; }
+.sb-sync-pill {
+  margin-left: auto;
+  display: flex; align-items: center; gap: 7px;
+  background: var(--myunila-50); border: 1px solid var(--myunila-100);
+  border-radius: 20px; padding: 3px 11px;
+  font-size: 10.5px; color: var(--myunila-700); font-weight: 500;
+}
+.sb-sync-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 2px rgba(5,150,105,.2);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+/* ═══════════════════════════════════════
+   MOBILE DRAWER
+═══════════════════════════════════════ */
+.mobile-drawer {
+  display: none;
+  position: fixed;
+  top: var(--navbar-h); left: 0; right: 0; bottom: 0;
+  background: var(--white);
+  z-index: 150;
+  padding: 14px;
+  overflow-y: auto;
+  transform: translateY(-10px);
+  opacity: 0;
+  transition: all .22s cubic-bezier(.4,0,.2,1);
+  pointer-events: none;
+}
+.mobile-drawer.open { transform: translateY(0); opacity: 1; pointer-events: all; }
+.md-section { font-size: 9.5px; font-weight: 700; color: var(--gray-400); text-transform: uppercase; letter-spacing: 1.2px; padding: 14px 8px 6px; }
+.md-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 12px; border-radius: 10px;
+  font-size: 13px; font-weight: 500; color: var(--gray-700);
+  cursor: pointer; transition: all .13s; margin-bottom: 2px;
+}
+.md-item:hover, .md-item.active { background: var(--myunila-50); color: var(--myunila); }
+.md-item.active { font-weight: 600; }
+.md-ic { width: 16px; height: 16px; flex-shrink: 0; }
+.md-badge {
+  margin-left: auto; background: var(--danger); color: #fff;
+  font-size: 10px; font-weight: 700; padding: 1px 7px;
+  border-radius: 20px; animation: blink 2s infinite;
+}
+.md-sync {
+  background: var(--myunila-50); border: 1px solid var(--myunila-100);
+  border-radius: 10px; padding: 11px 14px;
+  display: flex; align-items: center; gap: 10px;
+  margin: 12px 4px;
+}
+.md-sync-label { font-size: 10px; font-weight: 700; color: var(--myunila); text-transform: uppercase; letter-spacing: .8px; }
+.md-sync-time  { font-size: 12px; font-weight: 600; color: var(--gray-700); margin-top: 1px; }
+
+/* ═══════════════════════════════════════
+   MAIN CONTENT
+═══════════════════════════════════════ */
+.app-main {
+  padding-top: calc(var(--navbar-h) + var(--subbar-h));
+  min-height: 100vh;
+}
+.content { padding: 22px; }
+
+.page { display: none; }
+.page.active { display: block; animation: fadeUp .18s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.ph { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; flex-wrap: wrap; gap: 8px; }
+.ph-title { font-size: 19px; font-weight: 700; color: var(--gray-900); }
+.ph-sub   { font-size: 11.5px; color: var(--gray-400); margin-top: 3px; font-weight: 400; }
+.ph-right { display: flex; gap: 7px; }
+
+/* ═══════════════════════════════════════
+   STAT CARD — 1 style, variance via icon bg + value color
+═══════════════════════════════════════ */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.stat-card {
+  background: var(--card-bg); border: var(--card-border);
+  border-radius: var(--card-radius); padding: var(--card-pad);
+  box-shadow: var(--card-shadow);
+  transition: transform .16s, box-shadow .16s; cursor: default;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.06); }
+.sc-row { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+.sc-icon {
+  width: 38px; height: 38px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; flex-shrink: 0;
+}
+.ic-default { background: var(--myunila-50); }
+.ic-success { background: var(--success-bg); }
+.ic-warning { background: var(--warning-bg); }
+.ic-danger  { background: var(--danger-bg); }
+.ic-info    { background: var(--info-bg); }
+
+.sc-label { font-size: 10.5px; font-weight: 600; color: var(--gray-400); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 3px; }
+.sc-value { font-size: 26px; font-weight: 700; line-height: 1.1; margin-bottom: 3px; color: var(--gray-900); }
+.sc-value.danger  { color: var(--danger); }
+.sc-value.warning { color: var(--warning); }
+.sc-value.success { color: var(--success); }
+.sc-value.brand   { color: var(--myunila); }
+.sc-sub { font-size: 11px; color: var(--gray-400); display: flex; align-items: center; gap: 4px; }
+
+.trend {
+  font-size: 10.5px; font-weight: 700;
+  padding: 2px 7px; border-radius: var(--radius-sm);
+  display: inline-flex; align-items: center; gap: 2px;
+}
+.trend-up   { background: var(--success-bg); color: var(--success); }
+.trend-down { background: var(--danger-bg);  color: var(--danger); }
+.trend-warn { background: var(--warning-bg); color: var(--warning); }
+.trend-neu  { background: var(--gray-100);   color: var(--gray-600); }
+
+/* Chips */
+.chip { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+.chip-sm { padding: 2px 9px; font-size: 10.5px; }
+.chip-md { padding: 4px 12px; font-size: 12px; }
+.chip-brand   { background: var(--myunila-50);   color: var(--myunila); }
+.chip-light   { background: var(--myunila-100);  color: var(--myunila-700); }
+.chip-success { background: var(--success-bg); color: var(--success); }
+.chip-warning { background: var(--warning-bg); color: var(--warning); }
+.chip-danger  { background: var(--danger-bg);  color: var(--danger); }
+.chip-info    { background: var(--info-bg);    color: var(--info); }
+.chip-gray    { background: var(--gray-100);   color: var(--gray-600); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 15px; border-radius: var(--radius-md);
+  font-size: 12.5px; font-weight: 600; font-family: 'Poppins', sans-serif;
+  border: none; cursor: pointer; transition: all .13s; text-decoration: none;
+}
+.btn-primary  { background: var(--myunila); color: #fff; box-shadow: 0 1px 4px rgba(11,94,168,.25); }
+.btn-primary:hover { background: var(--myunila-700); }
+.btn-gradient { background: var(--grad-blue-modern); color: #fff; box-shadow: 0 4px 14px rgba(11,94,168,.3); }
+.btn-gradient:hover { box-shadow: 0 6px 18px rgba(11,94,168,.4); transform: translateY(-1px); }
+.btn-outline  { background: var(--white); color: var(--myunila); border: 1.5px solid var(--myunila-100); }
+.btn-outline:hover { background: var(--myunila-50); border-color: var(--myunila); }
+.btn-ghost    { background: var(--gray-100); color: var(--gray-700); border: 1px solid var(--gray-200); }
+.btn-ghost:hover { background: var(--gray-200); }
+
+/* Charts */
+.charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.chart-card {
+  background: var(--card-bg); border: var(--card-border);
+  border-radius: var(--card-radius); padding: 18px 20px;
+  box-shadow: var(--card-shadow);
+}
+.chart-card.full { grid-column: 1/-1; }
+.cc-title { font-size: 13.5px; font-weight: 700; color: var(--gray-900); margin-bottom: 2px; }
+.cc-sub   { font-size: 11px; color: var(--gray-400); margin-bottom: 14px; }
+.cc-wrap  { position: relative; height: 210px; }
+.two-col  { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+
+/* Table */
+.table-card {
+  background: var(--card-bg); border: var(--card-border);
+  border-radius: var(--card-radius); box-shadow: var(--card-shadow);
+  overflow: hidden; margin-bottom: 20px;
+}
+.th { padding: 14px 18px; border-bottom: 1px solid var(--gray-100); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.th-title { font-size: 13.5px; font-weight: 700; color: var(--gray-900); }
+.th-acts  { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+.search {
+  padding: 7px 11px 7px 29px; border: 1.5px solid var(--gray-200); border-radius: var(--radius-md);
+  font-size: 12px; font-family: 'Poppins', sans-serif; outline: none;
+  background: var(--gray-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%236B7280' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") no-repeat 9px center;
+  min-width: 175px; color: var(--gray-900); transition: border-color .13s;
+}
+.search:focus { border-color: var(--myunila); box-shadow: 0 0 0 3px rgba(11,94,168,.1); background-color: var(--white); }
+.fsel {
+  padding: 7px 24px 7px 9px; border: 1.5px solid var(--gray-200); border-radius: var(--radius-md);
+  font-size: 12px; font-family: 'Poppins', sans-serif; outline: none;
+  background: var(--gray-50); appearance: none; color: var(--gray-900);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='none' stroke='%236B7280' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 7px center; cursor: pointer;
+}
+.fsel:focus { border-color: var(--myunila); }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+thead th { padding: 10px 15px; text-align: left; font-size: 10.5px; font-weight: 600; color: var(--gray-400); text-transform: uppercase; letter-spacing: .6px; background: var(--gray-50); border-bottom: 1px solid var(--gray-200); white-space: nowrap; }
+tbody tr { border-bottom: 1px solid var(--gray-100); transition: background .1s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr.row { cursor: pointer; }
+tbody tr.row:hover { background: var(--row-hover); }
+.hint { font-size: 10px; color: var(--myunila); opacity: 0; transition: opacity .13s; display: block; margin-top: 1px; font-weight: 500; }
+tbody tr.row:hover .hint { opacity: 1; }
+td { padding: 11px 15px; color: var(--gray-700); vertical-align: middle; }
+
+/* Pagination */
+.pag { display: flex; align-items: center; gap: 4px; padding: 11px 15px; border-top: 1px solid var(--gray-100); }
+.pg  { width: 30px; height: 30px; border-radius: var(--radius-md); border: 1.5px solid var(--gray-200); background: var(--white); font-size: 12px; cursor: pointer; font-family: 'Poppins', sans-serif; transition: all .12s; color: var(--gray-600); display: flex; align-items: center; justify-content: center; }
+.pg:hover  { border-color: var(--myunila); color: var(--myunila); background: var(--myunila-50); }
+.pg.active { background: var(--myunila); color: #fff; border-color: var(--myunila); }
+.pg-info   { font-size: 11px; color: var(--gray-400); margin-left: auto; }
+
+/* Analysis cards */
+.ag { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 11px; margin-bottom: 18px; }
+.ac {
+  background: var(--card-bg); border: var(--card-border);
+  border-radius: var(--card-radius); padding: 15px 17px;
+  box-shadow: var(--card-shadow); transition: transform .15s;
+}
+.ac:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+.ac-top   { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.ac-icon  { width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.ac-label { font-size: 10.5px; font-weight: 600; color: var(--gray-400); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 3px; }
+.ac-count { font-size: 26px; font-weight: 700; margin-bottom: 3px; }
+.ac-desc  { font-size: 11.5px; color: var(--gray-400); line-height: 1.5; }
+
+/* Alerts */
+.alert { display: flex; align-items: flex-start; gap: 11px; padding: 12px 15px; border-radius: var(--radius-md); margin-bottom: 13px; }
+.al-danger  { background: #FEF2F2; border: 1px solid #FECACA; }
+.al-warning { background: #FFFBEB; border: 1px solid #FDE68A; }
+.al-info    { background: var(--myunila-50); border: 1px solid var(--myunila-100); }
+.alert-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+.alert strong { font-size: 12.5px; font-weight: 700; display: block; margin-bottom: 2px; }
+.al-danger  strong { color: #991B1B; }
+.al-warning strong { color: #92400E; }
+.al-info    strong { color: var(--myunila-700); }
+.alert p { font-size: 11.5px; color: var(--gray-600); line-height: 1.5; }
+
+/* Tabs */
+.tabs { display: flex; gap: 7px; margin-bottom: 16px; flex-wrap: wrap; }
+.tab  { padding: 7px 16px; border-radius: var(--radius-md); font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all .13s; color: var(--gray-500); background: var(--white); border: 1.5px solid var(--gray-200); }
+.tab:hover  { border-color: var(--myunila); color: var(--myunila); background: var(--myunila-50); }
+.tab.active { background: var(--myunila); color: #fff; border-color: var(--myunila); }
+
+/* Modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(17,24,39,.5); backdrop-filter: blur(5px); z-index: 500; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .18s; }
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-box { background: var(--white); border-radius: var(--radius-xl); width: 100%; max-width: 580px; max-height: 88vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,.18); border: 1px solid var(--gray-200); transform: translateY(18px) scale(.97); transition: transform .24s cubic-bezier(.34,1.4,.64,1); }
+.modal-overlay.open .modal-box { transform: translateY(0) scale(1); }
+.m-head { padding: 20px 22px 16px; display: flex; align-items: flex-start; gap: 14px; position: relative; border-bottom: 1px solid var(--gray-100); background: var(--myunila-50); border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+.m-close { position: absolute; top: 13px; right: 13px; width: 28px; height: 28px; border-radius: var(--radius-md); border: 1.5px solid var(--gray-200); background: var(--white); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all .13s; font-size: 13px; color: var(--gray-500); }
+.m-close:hover { background: #FEE2E2; color: var(--danger); border-color: #FECACA; }
+.m-av  { width: 56px; height: 56px; border-radius: 12px; flex-shrink: 0; background: var(--grad-myunila); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: #fff; box-shadow: 0 4px 12px rgba(11,94,168,.3); }
+.m-av.mhs { background: var(--success); box-shadow: 0 4px 12px rgba(5,150,105,.3); }
+.m-name  { font-size: 15px; font-weight: 700; color: var(--gray-900); margin-bottom: 3px; }
+.m-sub   { font-size: 11.5px; color: var(--gray-500); margin-bottom: 7px; line-height: 1.5; }
+.m-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.m-body  { padding: 18px 22px; }
+.m-sec   { margin-bottom: 16px; }
+.m-sec-title { font-size: 10px; font-weight: 700; color: var(--gray-400); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 9px; padding-bottom: 6px; border-bottom: 1px solid var(--gray-100); display: flex; align-items: center; gap: 7px; }
+.m-sec-title::before { content: ''; width: 3px; height: 10px; background: var(--myunila); border-radius: 2px; }
+.i2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 18px; }
+.ilabel { font-size: 10.5px; color: var(--gray-400); font-weight: 500; margin-bottom: 2px; }
+.ivalue { font-size: 12.5px; font-weight: 600; color: var(--gray-900); }
+.prog-w { margin-bottom: 9px; }
+.prog-l { display: flex; justify-content: space-between; font-size: 11px; color: var(--gray-400); margin-bottom: 4px; }
+.prog-t { background: var(--gray-100); border-radius: 999px; height: 6px; }
+.prog-f { height: 6px; border-radius: 999px; background: var(--myunila); transition: width .6s ease; }
+.prog-f.g { background: var(--success); } .prog-f.w { background: var(--warning); } .prog-f.r { background: var(--danger); }
+.tl { display: flex; flex-direction: column; gap: 10px; }
+.tl-i { display: flex; gap: 9px; }
+.tl-d { width: 8px; height: 8px; border-radius: 50%; background: var(--myunila); flex-shrink: 0; margin-top: 4px; border: 2px solid var(--white); box-shadow: 0 0 0 2px var(--myunila); }
+.tl-d.g { background: var(--success); box-shadow: 0 0 0 2px var(--success); }
+.tl-d.w { background: var(--warning); box-shadow: 0 0 0 2px var(--warning); }
+.tl-d.r { background: var(--danger);  box-shadow: 0 0 0 2px var(--danger);  }
+.tl-title { font-size: 12.5px; font-weight: 600; color: var(--gray-900); }
+.tl-meta  { font-size: 10.5px; color: var(--gray-400); margin-top: 1px; }
+.m-footer { padding: 13px 22px 18px; display: flex; gap: 7px; justify-content: flex-end; border-top: 1px solid var(--gray-100); }
+
+/* Notif Panel — now positioned below navbar */
+.notif-panel {
+  position: fixed; top: calc(var(--navbar-h) + 6px); right: 14px;
+  width: 340px; background: var(--white);
+  border: 1px solid var(--gray-200); border-radius: 14px;
+  box-shadow: 0 12px 36px rgba(0,0,0,.12), 0 4px 12px rgba(11,94,168,.05);
+  z-index: 400; max-height: calc(100vh - 80px); overflow-y: auto;
+  opacity: 0; visibility: hidden; transform: translateY(-8px) scale(.98);
+  transition: all .22s cubic-bezier(.4,0,.2,1);
+}
+.notif-panel.open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+.np-head { padding: 13px 15px; border-bottom: 1px solid var(--gray-100); display: flex; align-items: center; justify-content: space-between; background: var(--myunila-50); border-radius: 14px 14px 0 0; }
+.np-title { font-size: 13px; font-weight: 700; color: var(--gray-900); display: flex; align-items: center; gap: 7px; }
+.np-cnt   { background: var(--danger); color: #fff; font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 20px; }
+.np-mark  { font-size: 11px; font-weight: 600; color: var(--myunila); cursor: pointer; }
+.np-mark:hover { text-decoration: underline; }
+.np-tabs  { display: flex; border-bottom: 1px solid var(--gray-100); }
+.np-tab   { flex: 1; padding: 8px; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--gray-400); cursor: pointer; border-bottom: 2px solid transparent; transition: all .13s; }
+.np-tab.active { color: var(--myunila); border-bottom-color: var(--myunila); background: var(--myunila-50); }
+.n-item  { display: flex; gap: 10px; padding: 11px 15px; border-bottom: 1px solid var(--gray-100); cursor: pointer; transition: background .1s; position: relative; }
+.n-item:hover { background: var(--myunila-50); }
+.n-item.unread::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--myunila); }
+.n-ic   { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px; }
+.ni-d { background: var(--danger-bg);  } .ni-w { background: var(--warning-bg); }
+.ni-b { background: var(--myunila-50); } .ni-g { background: var(--success-bg); }
+.n-body strong { font-size: 12px; font-weight: 700; color: var(--gray-900); display: block; }
+.n-body p     { font-size: 11px; color: var(--gray-500); margin-top: 2px; line-height: 1.4; }
+.n-time { font-size: 10px; color: var(--gray-400); margin-top: 3px; }
+.n-unread-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--myunila); flex-shrink: 0; margin-top: 6px; }
+
+/* Export Modal */
+.exp-opt { display: flex; align-items: center; gap: 11px; padding: 11px 13px; border-radius: var(--radius-md); border: 1.5px solid var(--gray-200); cursor: pointer; transition: all .13s; margin-bottom: 7px; }
+.exp-opt:hover { border-color: var(--myunila); background: var(--myunila-50); }
+.exp-ic { width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; }
+.ei-xl { background: #E8F5E9; } .ei-pdf { background: #FCE4EC; } .ei-csv { background: var(--info-bg); }
+
+/* Toast */
+.toast-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+.toast { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: var(--radius-md); color: #fff; font-size: 12.5px; font-weight: 500; box-shadow: 0 4px 16px rgba(0,0,0,.14); pointer-events: all; transform: translateX(110%); transition: transform .26s cubic-bezier(.34,1.2,.64,1); max-width: 290px; font-family: 'Poppins', sans-serif; }
+.toast.show { transform: translateX(0); }
+.toast.success { background: var(--success); } .toast.error { background: var(--danger); }
+.toast.warn    { background: var(--warning); } .toast.info  { background: var(--myunila); }
+
+/* Login — uses official ocean-like gradient */
+.login-wrap { min-height: 100vh; background: var(--grad-myunila); display: flex; align-items: center; justify-content: center; position: fixed; inset: 0; z-index: 500; padding: 20px; }
+.login-wrap::after {
+  content: ''; position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse at top left, rgba(51,151,215,.3) 0%, transparent 55%),
+              radial-gradient(ellipse at bottom right, rgba(2,37,66,.55) 0%, transparent 50%);
+  pointer-events: none;
+}
+.login-box  { position: relative; z-index: 1; display: flex; width: 100%; max-width: 840px; background: var(--white); border-radius: var(--radius-xl); overflow: hidden; box-shadow: 0 24px 64px rgba(2,18,32,.35); }
+.lb-left    { flex: 1; background: var(--grad-myunila); padding: 44px 36px; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+.lb-left::after  { content: ''; position: absolute; right: -50px; bottom: -50px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,.06); }
+.lb-left::before { content: ''; position: absolute; right: 40px; top: 30px; width: 90px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.05); }
+.ll-logo { display: flex; align-items: center; gap: 9px; margin-bottom: 28px; }
+.ll-mark { width: 36px; height: 36px; border-radius: 9px; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #fff; }
+.ll-name { font-size: 14px; font-weight: 700; color: rgba(255,255,255,.92); }
+.ll-title { font-size: 22px; font-weight: 700; color: #fff; line-height: 1.3; margin-bottom: 10px; }
+.ll-desc  { font-size: 12.5px; color: rgba(255,255,255,.65); line-height: 1.7; margin-bottom: 24px; }
+.ll-feat  { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 10px; }
+.ll-fic   { width: 26px; height: 26px; border-radius: 7px; background: rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+.ll-ftxt  { font-size: 12px; color: rgba(255,255,255,.72); padding-top: 3px; line-height: 1.4; }
+.lb-right { width: 360px; padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; background: var(--white); }
+.lr-title { font-size: 20px; font-weight: 700; color: var(--gray-900); margin-bottom: 3px; }
+.lr-sub   { font-size: 12px; color: var(--gray-400); margin-bottom: 22px; }
+.fg { margin-bottom: 14px; }
+.fg label { font-size: 12px; font-weight: 600; color: var(--gray-700); margin-bottom: 5px; display: block; }
+.finput { width: 100%; padding: 9px 12px; border: 1.5px solid var(--gray-200); border-radius: var(--radius-md); font-size: 13px; font-family: 'Poppins', sans-serif; color: var(--gray-900); outline: none; transition: border-color .13s; background: var(--gray-50); }
+.finput:hover { border-color: var(--myunila); }
+.finput:focus { border-color: var(--myunila); box-shadow: 0 0 0 3px rgba(11,94,168,.1); background: var(--white); }
+.btn-login { width: 100%; padding: 11px; border-radius: var(--radius-md); background: var(--grad-blue-modern); color: #fff; font-size: 13.5px; font-weight: 700; border: none; cursor: pointer; font-family: 'Poppins', sans-serif; box-shadow: 0 4px 14px rgba(11,94,168,.35); transition: all .2s; }
+.btn-login:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(11,94,168,.45); }
+.lr-footer { text-align: center; margin-top: 16px; font-size: 11px; color: var(--gray-400); }
+
+/* Version tag */
+.v-tag { position: fixed; bottom: 12px; left: 12px; background: var(--grad-myunila); color: #fff; font-size: 10px; font-weight: 700; padding: 4px 11px; border-radius: 999px; font-family: 'Poppins', sans-serif; z-index: 999; pointer-events: none; box-shadow: 0 2px 8px rgba(11,94,168,.35); }
+
+@media print {
+  .navbar, .subbar, .m-footer, .m-close, .no-print { display: none !important; }
+  .app-main { padding-top: 0; }
+}
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--myunila-100); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--myunila-200); }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+═══════════════════════════════════════ */
+@media (max-width: 980px) {
+  .navbar-nav, .navbar-divider, .tb-sync, .tb-user { display: none; }
+  .hamburger { display: flex; }
+  .mobile-drawer { display: block; }
+  .charts-row, .two-col { grid-template-columns: 1fr; }
+  .cards-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+}
+@media (max-width: 640px) {
+  .navbar { padding: 0 14px; }
+  .content { padding: 16px; }
+  .subbar { padding: 0 14px; gap: 6px; }
+  .sb-title { font-size: 13px; }
+  .sb-sync-pill { display: none; }
+  .ph-title { font-size: 16px; }
+  .sc-value { font-size: 22px; }
+  .i2 { grid-template-columns: 1fr; }
+  .login-box { flex-direction: column; max-width: 400px; }
+  .lb-left { display: none; }
+  .lb-right { width: 100%; padding: 32px 26px; }
+  .notif-panel { width: calc(100% - 28px); right: 14px; }
+  .cards-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cards-grid[style] { grid-template-columns: 1fr 1fr !important; }
+  th, td { padding: 9px 10px; }
+  thead th { font-size: 9.5px; }
+}
+</style>
+</head>
+<body>
+
+<div class="v-tag">myUnila Navbar v3</div>
+
+<!-- ═══ LOGIN ═══ -->
+<div class="login-wrap" id="loginPage">
+  <div class="login-box">
+    <div class="lb-left">
+      <div class="ll-logo"><div class="ll-mark">U</div><div class="ll-name">SPK My UNILA</div></div>
+      <div class="ll-title">Sistem Pendukung Keputusan Akademik</div>
+      <div class="ll-desc">Platform monitoring terpadu untuk pimpinan Universitas Lampung. Data dari SIAKAD, Sister, dan PDDIKTI dalam satu tampilan.</div>
+      <div class="ll-feat"><div class="ll-fic">📊</div><div class="ll-ftxt">Dashboard kondisi organisasi real-time</div></div>
+      <div class="ll-feat"><div class="ll-fic">⚠️</div><div class="ll-ftxt">Early Warning System otomatis untuk risiko DO</div></div>
+      <div class="ll-feat"><div class="ll-fic">📥</div><div class="ll-ftxt">Ekspor ke Excel, PDF, CSV kapan saja</div></div>
+    </div>
+    <div class="lb-right">
+      <div class="lr-title">Selamat Datang 👋</div>
+      <div class="lr-sub">Masuk ke sistem monitoring akademik</div>
+      <div class="fg"><label>Username</label><input class="finput" type="text" placeholder="Masukkan username" value="admin"></div>
+      <div class="fg"><label>Password</label><input class="finput" type="password" placeholder="••••••••" value="12345"></div>
+      <button class="btn-login" onclick="doLogin()">Masuk ke Sistem</button>
+      <div class="lr-footer">© 2024 Universitas Lampung</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL PROFIL ═══ -->
+<div class="modal-overlay" id="profileModal" onclick="closeModalOut(event)">
+  <div class="modal-box">
+    <div class="m-head" id="mHead"></div>
+    <div class="m-body" id="mBody"></div>
+    <div class="m-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Tutup</button>
+      <button class="btn btn-primary" onclick="window.print()">🖨 Cetak</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL EXPORT ═══ -->
+<div class="modal-overlay" id="exportModal" onclick="closeExpOut(event)" style="z-index:600">
+  <div class="modal-box" style="max-width:380px">
+    <div class="m-head" style="padding:16px 20px 13px">
+      <div style="flex:1"><div class="m-name" id="expTitle" style="font-size:14.5px">Ekspor Data</div><div class="m-sub" id="expDesc">Pilih format file</div></div>
+      <div class="m-close" onclick="document.getElementById('exportModal').classList.remove('open')">✕</div>
+    </div>
+    <div style="padding:14px 20px">
+      <div class="exp-opt" onclick="doExport('excel')"><div class="exp-ic ei-xl">📊</div><div><div style="font-size:12.5px;font-weight:600;color:var(--gray-900)">Microsoft Excel (.xlsx)</div><div style="font-size:11px;color:var(--gray-400);margin-top:1px">Tabel + grafik terintegrasi</div></div></div>
+      <div class="exp-opt" onclick="doExport('pdf')"><div class="exp-ic ei-pdf">📄</div><div><div style="font-size:12.5px;font-weight:600;color:var(--gray-900)">PDF Document (.pdf)</div><div style="font-size:11px;color:var(--gray-400);margin-top:1px">Format resmi, siap cetak</div></div></div>
+      <div class="exp-opt" onclick="doExport('csv')"><div class="exp-ic ei-csv">📋</div><div><div style="font-size:12.5px;font-weight:600;color:var(--gray-900)">CSV (.csv)</div><div style="font-size:11px;color:var(--gray-400);margin-top:1px">Untuk analisis lanjutan</div></div></div>
+      <div style="background:var(--myunila-50);border:1px solid var(--myunila-100);border-radius:7px;padding:9px 11px;font-size:11.5px;color:var(--myunila-700)">📌 Ekspor sesuai filter aktif. Grafik disertakan pada Excel &amp; PDF.</div>
+    </div>
+    <div class="m-footer"><button class="btn btn-ghost" onclick="document.getElementById('exportModal').classList.remove('open')">Batal</button></div>
+  </div>
+</div>
+
+<!-- ═══ NOTIF PANEL ═══ -->
+<div class="notif-panel" id="notifPanel">
+  <div class="np-head">
+    <div class="np-title">🔔 Notifikasi <span class="np-cnt" id="nCount">5</span></div>
+    <div class="np-mark" onclick="markAllRead()">Tandai semua dibaca</div>
+  </div>
+  <div class="np-tabs">
+    <div class="np-tab active" onclick="switchNTab(this,'all')">Semua</div>
+    <div class="np-tab" onclick="switchNTab(this,'unread')">Belum Dibaca</div>
+    <div class="np-tab" onclick="switchNTab(this,'alert')">Alert</div>
+  </div>
+  <div id="notifList"></div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ═══════════════════════════════════════
+     APP WRAPPER (hidden until login)
+═══════════════════════════════════════ -->
+<div id="appWrapper" style="display:none">
+
+<!-- ═══ TOP NAVBAR ═══ -->
+<nav class="navbar" id="appNavbar">
+  <div class="navbar-brand">
+    <div class="nb-mark">U</div>
+    <div>
+      <div class="nb-name">SPK My UNILA</div>
+      <div class="nb-tagline">Universitas Lampung</div>
+    </div>
+  </div>
+  <div class="navbar-divider"></div>
+
+  <div class="navbar-nav" id="navLinks">
+    <div class="nav-link active" id="nl-dashboard" onclick="showPage('dashboard',this)">
+      <svg class="nav-ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </div>
+
+    <!-- Dosen dropdown -->
+    <div class="nav-dd" id="dd-dosen">
+      <div class="nav-dd-trigger" onclick="toggleDropdown('dd-dosen')">
+        <svg class="nav-ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.87"/></svg>
+        Dosen
+        <svg class="nav-caret" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="dd-menu">
+        <div class="dd-head">Menu Dosen</div>
+        <div class="dd-item" id="di-dosenData" onclick="showPage('dosenData',this)">
+          <svg class="dd-ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          Data Dosen
+        </div>
+        <div class="dd-item" id="di-dosenAnalysis" onclick="showPage('dosenAnalysis',this)">
+          <svg class="dd-ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 20h20M7 20V10M12 20V4M17 20v-7"/></svg>
+          Analisis Dosen
+        </div>
+        <div class="dd-item" id="di-dosenActivity" onclick="showPage('dosenActivity',this)">
+          <svg class="dd-ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Aktivitas Dosen
+        </div>
+      </div>
+    </div>
+
+    <!-- Mahasiswa dropdown -->
+    <div class="nav-dd" id="dd-mhs">
+      <div class="nav-dd-trigger" onclick="toggleDropdown('dd-mhs')">
+        <svg class="nav-ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        Mahasiswa
+        <svg class="nav-caret" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="dd-menu">
+        <div class="dd-head">Menu Mahasiswa</div>
+        <div class="dd-item" id="di-mahasiswaData" onclick="showPage('mahasiswaData',this)">
+          <svg class="dd-ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          Data Mahasiswa
+        </div>
+        <div class="dd-item" id="di-earlyWarning" onclick="showPage('earlyWarning',this)">
+          <svg class="dd-ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Early Warning DO
+          <span class="dd-badge">12</span>
+        </div>
+        <div class="dd-item" id="di-kelulusan" onclick="showPage('kelulusan',this)">
+          <svg class="dd-ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          Kelulusan Tepat Waktu
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="navbar-actions">
+    <button class="tb-sync no-print" id="syncBtn" onclick="doRefresh()">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      Sinkronisasi
+    </button>
+    <div class="nb-btn no-print" onclick="toggleNotif()" id="notifBtn" title="Notifikasi">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="n-dot" id="notifDot"></span>
+    </div>
+    <div class="tb-user">
+      <div class="u-av">AD</div>
+      <div><div class="u-name">Admin UNILA</div><div class="u-role">Super Admin</div></div>
+    </div>
+    <div class="nb-btn" onclick="doLogout()" title="Keluar" style="color:var(--danger)">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    </div>
+    <div class="hamburger no-print" id="hamburger" onclick="toggleDrawer()">
+      <div class="hb-line"></div><div class="hb-line"></div><div class="hb-line"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ SUBBAR ═══ -->
+<div class="subbar">
+  <div class="sb-title" id="sbTitle">Dashboard</div>
+  <div class="sb-sep"></div>
+  <div class="sb-bc" id="sbBc">Beranda</div>
+  <div class="sb-sync-pill">
+    <div class="sb-sync-dot"></div>
+    <span>Sync: <b id="lastUpdate">—</b></span>
+  </div>
+</div>
+
+<!-- ═══ MOBILE DRAWER ═══ -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="md-section">Menu Utama</div>
+  <div class="md-item active" id="md-dashboard" onclick="showPage('dashboard',this,true)">
+    <svg class="md-ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    Dashboard
+  </div>
+  <div class="md-section">Dosen</div>
+  <div class="md-item" id="md-dosenData" onclick="showPage('dosenData',this,true)">
+    <svg class="md-ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+    Data Dosen
+  </div>
+  <div class="md-item" id="md-dosenAnalysis" onclick="showPage('dosenAnalysis',this,true)">
+    <svg class="md-ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 20h20M7 20V10M12 20V4M17 20v-7"/></svg>
+    Analisis Dosen
+  </div>
+  <div class="md-item" id="md-dosenActivity" onclick="showPage('dosenActivity',this,true)">
+    <svg class="md-ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+    Aktivitas Dosen
+  </div>
+  <div class="md-section">Mahasiswa</div>
+  <div class="md-item" id="md-mahasiswaData" onclick="showPage('mahasiswaData',this,true)">
+    <svg class="md-ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+    Data Mahasiswa
+  </div>
+  <div class="md-item" id="md-earlyWarning" onclick="showPage('earlyWarning',this,true)">
+    <svg class="md-ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg>
+    Early Warning DO <span class="md-badge">12</span>
+  </div>
+  <div class="md-item" id="md-kelulusan" onclick="showPage('kelulusan',this,true)">
+    <svg class="md-ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+    Kelulusan Tepat Waktu
+  </div>
+  <div class="md-sync">
+    <div style="flex:1">
+      <div class="md-sync-label">Sinkronisasi</div>
+      <div class="md-sync-time" id="mdSyncTime">—</div>
+    </div>
+    <button class="btn btn-primary" style="padding:7px 12px;font-size:11.5px" onclick="doRefresh()">🔄 Sync</button>
+  </div>
+  <div class="md-item" style="color:var(--danger)" onclick="doLogout()">
+    <svg class="md-ic" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    Keluar
+  </div>
+</div>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<main class="app-main">
+<div class="content">
+
+<!-- ═════════ DASHBOARD ═════════ -->
+<div class="page active" id="page-dashboard">
+  <div class="ph">
+    <div><div class="ph-title">Dashboard Monitoring</div><div class="ph-sub" id="dashTs">Semester Genap 2023/2024 · Data real-time</div></div>
+    <div class="ph-right no-print"><button class="btn btn-primary" onclick="openExp('Dashboard','Ringkasan data monitoring semester ini')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Ekspor Data</button></div>
+  </div>
+
+  <!-- 8 STAT CARDS -->
+  <div class="cards-grid">
+    <div class="stat-card">
+      <div class="sc-row"><div class="sc-icon ic-default">👨‍🏫</div><span class="trend trend-up">↑ 4%</span></div>
+      <div class="sc-label">Total Dosen</div>
+      <div class="sc-value">348</div>
+      <div class="sc-sub">Aktif semester ini</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-row"><div class="sc-icon ic-danger">⚠️</div><span class="trend trend-down">↑ 3 baru</span></div>
+      <div class="sc-label">Tanpa Jabfung &gt;2th</div>
+      <div class="sc-value danger">27</div>
+      <div class="sc-sub">Perlu tindak lanjut segera</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-row"><div class="sc-icon ic-warning">📅</div><span class="trend trend-warn">!</span></div>
+      <div class="sc-label">Kenaikan Pangkat &gt;10th</div>
+      <div class="sc-value warning">19</div>
+      <div class="sc-sub">Perlu perhatian</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-row"><div class="sc-icon ic-warning">📚</div><span class="trend trend-neu">monitor</span></div>
+      <div class="sc-label">Tanpa S3 &gt;10th</div>
+      <div class="sc-value warning">31</div>
+      <div class="sc-sub">Perlu monitoring</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-row"><div class="sc-icon ic-default">🎓</div><span class="trend trend-up">↑ 2.1%</span></div>
+      <div class="sc-label">Total Mahasiswa</div>
+      <div class="sc-value brand">12,847</div>
+      <div class="sc-sub">Aktif semester ini</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-row"><div class="sc-icon ic-danger">🚨</div><span class="trend trend-down">SP1:7 · SP2:5</span></div>
+      <div class="sc-label">Risiko Drop Out</div>
+      <div class="sc-value danger">12</div>
+      <div class="sc-sub">Mahasiswa bermasalah</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-row"><div class="sc-icon ic-success">✅</div><span class="trend trend-up">↑ 2%</span></div>
+      <div class="sc-label">Kelulusan Tepat Waktu</div>
+      <div class="sc-value success">78%</div>
+      <div class="sc-sub">Target nasional: 80%</div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-row"><div class="sc-icon ic-warning">📖</div><span class="trend trend-warn">perhatian</span></div>
+      <div class="sc-label">Dosen Belum S2</div>
+      <div class="sc-value warning">14</div>
+      <div class="sc-sub">Perlu tindak lanjut</div>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <div class="chart-card"><div class="cc-title">Distribusi Pendidikan Dosen</div><div class="cc-sub">Jenjang pendidikan terakhir</div><div class="cc-wrap"><canvas id="cDosen"></canvas></div></div>
+    <div class="chart-card"><div class="cc-title">Early Warning Drop Out</div><div class="cc-sub">Mahasiswa berisiko per semester</div><div class="cc-wrap"><canvas id="cDO"></canvas></div></div>
+    <div class="chart-card full"><div class="cc-title">Tren Kelulusan Tepat Waktu</div><div class="cc-sub">Persentase KTW 5 tahun terakhir</div><div class="cc-wrap"><canvas id="cKTW"></canvas></div></div>
+  </div>
+</div>
+
+<!-- ═════════ DATA DOSEN ═════════ -->
+<div class="page" id="page-dosenData">
+  <div class="ph"><div><div class="ph-title">Data Dosen</div><div class="ph-sub">348 dosen aktif · Klik baris untuk profil lengkap</div></div><div class="ph-right no-print"><button class="btn btn-primary" onclick="openExp('Data Dosen','Profil lengkap 348 dosen aktif')">📥 Ekspor</button></div></div>
+  <div class="table-card">
+    <div class="th"><div class="th-title">Daftar Dosen</div>
+      <div class="th-acts"><input class="search" placeholder="Cari nama / NIP..."><select class="fsel"><option>Semua Fakultas</option><option>FMIPA</option><option>Teknik</option><option>Ekonomi &amp; Bisnis</option><option>Hukum</option><option>FISIP</option></select><select class="fsel"><option>Semua Pendidikan</option><option>S1</option><option>S2</option><option>S3</option></select></div>
+    </div>
+    <div style="overflow-x:auto">
+    <table><thead><tr><th>#</th><th>Nama Dosen</th><th>Fakultas</th><th>Pendidikan</th><th>Jabatan Fungsional</th><th>Masa Kerja</th><th>Status</th></tr></thead><tbody id="tbDosen"></tbody></table>
+    </div>
+    <div class="pag"><button class="pg active">1</button><button class="pg">2</button><button class="pg">3</button><button class="pg">4</button><span class="pg-info">Menampilkan 1–8 dari 348 data</span></div>
+  </div>
+</div>
+
+<!-- ═════════ ANALISIS DOSEN ═════════ -->
+<div class="page" id="page-dosenAnalysis">
+  <div class="ph"><div><div class="ph-title">Analisis Dosen</div><div class="ph-sub">Monitoring berdasarkan kriteria kepegawaian</div></div><div class="ph-right no-print"><button class="btn btn-primary" onclick="openExp('Analisis Dosen','Rekap kategori masalah dosen')">📥 Ekspor</button></div></div>
+  <div class="ag">
+    <div class="ac"><div class="ac-top"><div class="ac-icon ic-warning">⚠️</div><span class="chip chip-sm chip-warning">Peringatan</span></div><div class="ac-label">Pendidikan &lt; S2</div><div class="ac-count" style="color:var(--warning)">14</div><div class="ac-desc">Belum memenuhi standar minimum S2</div></div>
+    <div class="ac"><div class="ac-top"><div class="ac-icon ic-danger">🚨</div><span class="chip chip-sm chip-danger">Kritis</span></div><div class="ac-label">Tanpa Jabfung &gt;2th</div><div class="ac-count" style="color:var(--danger)">27</div><div class="ac-desc">Alert otomatis 6 bulan sebelum batas</div></div>
+    <div class="ac"><div class="ac-top"><div class="ac-icon ic-info">📅</div><span class="chip chip-sm chip-info">Monitor</span></div><div class="ac-label">Kenaikan Pangkat &gt;10th</div><div class="ac-count">19</div><div class="ac-desc">Alert 3 tahun sebelum batas waktu</div></div>
+    <div class="ac"><div class="ac-top"><div class="ac-icon ic-warning">📚</div><span class="chip chip-sm chip-warning">Perhatian</span></div><div class="ac-label">Tanpa S3 &gt;10th</div><div class="ac-count" style="color:var(--warning)">31</div><div class="ac-desc">Masa kerja 10+ tahun, belum S3</div></div>
+    <div class="ac"><div class="ac-top"><div class="ac-icon ic-default">🎓</div><span class="chip chip-sm chip-brand">Pantau</span></div><div class="ac-label">S3 &gt;5 Tahun Belum Selesai</div><div class="ac-count" style="color:var(--myunila)">8</div><div class="ac-desc">Studi S3 lebih dari 5 tahun</div></div>
+  </div>
+  <div class="alert al-info"><div class="alert-icon">⏰</div><div><strong>Alert Otomatis Aktif</strong><p>Sistem mengirim notifikasi kepada dosen dan pimpinan <b>3 tahun sebelum</b> batas kenaikan pangkat dan <b>6 bulan sebelum</b> batas jabfung.</p></div></div>
+  <div class="table-card">
+    <div class="th"><div class="th-title">Dosen Bermasalah</div><div class="th-acts"><select class="fsel"><option>Semua Kategori</option><option>Belum S2</option><option>Tanpa Jabfung</option><option>Kenaikan Pangkat</option><option>Tanpa S3</option></select></div></div>
+    <div style="overflow-x:auto">
+    <table><thead><tr><th>#</th><th>Nama Dosen</th><th>Fakultas</th><th>Masa Kerja</th><th>Pendidikan</th><th>Kategori</th></tr></thead><tbody id="tbAnalysis"></tbody></table>
+    </div>
+    <div class="pag"><button class="pg active">1</button><button class="pg">2</button><span class="pg-info">1–4 dari 27 data</span></div>
+  </div>
+</div>
+
+<!-- ═════════ AKTIVITAS DOSEN ═════════ -->
+<div class="page" id="page-dosenActivity">
+  <div class="ph"><div><div class="ph-title">Aktivitas Dosen</div><div class="ph-sub">Beban mengajar dan publikasi ilmiah</div></div><div class="ph-right no-print"><button class="btn btn-primary" onclick="openExp('Aktivitas Dosen','Beban mengajar dan publikasi')">📥 Ekspor</button></div></div>
+  <div class="two-col">
+    <div class="chart-card"><div class="cc-title">Beban Mengajar (SKS)</div><div class="cc-sub">Rata-rata SKS per semester</div><div class="cc-wrap"><canvas id="cSKS"></canvas></div></div>
+    <div class="chart-card"><div class="cc-title">Publikasi Ilmiah</div><div class="cc-sub">Nasional dan internasional</div><div class="cc-wrap"><canvas id="cPub"></canvas></div></div>
+  </div>
+  <div class="table-card">
+    <div class="th"><div class="th-title">Riwayat Mengajar Dosen</div><div class="th-acts"><input class="search" placeholder="Cari dosen..."><select class="fsel"><option>Semua Semester</option><option>Genap 2023/2024</option><option>Ganjil 2023/2024</option></select></div></div>
+    <div style="overflow-x:auto">
+    <table><thead><tr><th>Nama Dosen</th><th>Semester</th><th>Bidang / MK</th><th>SKS</th><th>Publikasi</th></tr></thead><tbody id="tbAct"></tbody></table>
+    </div>
+    <div class="pag"><button class="pg active">1</button><button class="pg">2</button><span class="pg-info">1–4 dari 348 data</span></div>
+  </div>
+</div>
+
+<!-- ═════════ DATA MAHASISWA ═════════ -->
+<div class="page" id="page-mahasiswaData">
+  <div class="ph"><div><div class="ph-title">Data Mahasiswa</div><div class="ph-sub">12.847 mahasiswa aktif · Klik baris untuk profil</div></div><div class="ph-right no-print"><button class="btn btn-primary" onclick="openExp('Data Mahasiswa','Data mahasiswa aktif UNILA')">📥 Ekspor</button></div></div>
+  <div class="table-card">
+    <div class="th"><div class="th-title">Daftar Mahasiswa</div>
+      <div class="th-acts"><input class="search" placeholder="Cari NPM / nama..."><select class="fsel"><option>Semua Semester</option><option>Sem 1–2</option><option>Sem 3–4</option><option>Sem 5–6</option><option>Sem 7+</option></select><select class="fsel"><option>Semua Status</option><option>Normal</option><option>SP1</option><option>SP2</option></select></div>
+    </div>
+    <div style="overflow-x:auto">
+    <table><thead><tr><th>NPM</th><th>Nama</th><th>Program Studi</th><th>Semester</th><th>IPK</th><th>Status</th></tr></thead><tbody id="tbMhs"></tbody></table>
+    </div>
+    <div class="pag"><button class="pg active">1</button><button class="pg">2</button><button class="pg">3</button><span class="pg-info">1–7 dari 12.847 data</span></div>
+  </div>
+</div>
+
+<!-- ═════════ EARLY WARNING ═════════ -->
+<div class="page" id="page-earlyWarning">
+  <div class="ph"><div><div class="ph-title">Early Warning Drop Out</div><div class="ph-sub">Deteksi otomatis mahasiswa berisiko · Klik baris untuk profil</div></div><div class="ph-right no-print"><button class="btn btn-primary" onclick="openExp('EWS Drop Out','Mahasiswa berisiko DO semester ini')">📥 Ekspor</button></div></div>
+  <div class="tabs"><div class="tab active" onclick="switchTab(this,'sp1')">⚠️ SP1 — Semester 5</div><div class="tab" onclick="switchTab(this,'sp2')">🚨 SP2 — Semester 8</div></div>
+  <div id="sp1-c">
+    <div class="alert al-warning"><div class="alert-icon">⚠️</div><div><strong>Surat Peringatan 1 (SP1)</strong><p>Mahasiswa semester 5, IPK &lt; 2.0. Total: <b>7 mahasiswa</b>. Notifikasi dikirim ke dosen PA.</p></div></div>
+    <div class="table-card"><div class="th"><div class="th-title">Mahasiswa SP1</div></div>
+      <div style="overflow-x:auto"><table><thead><tr><th>NPM</th><th>Nama</th><th>Prodi</th><th>Sem</th><th>IPK</th><th>SKS</th><th>Status</th></tr></thead><tbody id="tbSP1"></tbody></table></div>
+      <div class="pag"><button class="pg active">1</button><span class="pg-info">1–3 dari 7 data</span></div>
+    </div>
+  </div>
+  <div id="sp2-c" style="display:none">
+    <div class="alert al-danger"><div class="alert-icon">🚨</div><div><strong>Surat Peringatan 2 (SP2)</strong><p>Mahasiswa semester 8, IPK &lt; 2.0. Total: <b>5 mahasiswa</b>. Risiko DROP OUT sangat tinggi.</p></div></div>
+    <div class="table-card"><div class="th"><div class="th-title">Mahasiswa SP2 — Risiko Tinggi</div></div>
+      <div style="overflow-x:auto"><table><thead><tr><th>NPM</th><th>Nama</th><th>Prodi</th><th>Sem</th><th>IPK</th><th>SKS</th><th>Status</th></tr></thead><tbody id="tbSP2"></tbody></table></div>
+      <div class="pag"><button class="pg active">1</button><span class="pg-info">1–2 dari 5 data</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════ KELULUSAN ═════════ -->
+<div class="page" id="page-kelulusan">
+  <div class="ph"><div><div class="ph-title">Kelulusan Tepat Waktu</div><div class="ph-sub">Statistik kelulusan dalam batas waktu studi normal</div></div><div class="ph-right no-print"><button class="btn btn-primary" onclick="openExp('Kelulusan Tepat Waktu','Statistik KTW per prodi dan tahun')">📥 Ekspor</button></div></div>
+  <div class="cards-grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="stat-card"><div class="sc-row"><div class="sc-icon ic-default">🎓</div></div><div class="sc-label">Total Lulusan 2023</div><div class="sc-value">2,348</div></div>
+    <div class="stat-card"><div class="sc-row"><div class="sc-icon ic-success">✅</div><span class="trend trend-up">78%</span></div><div class="sc-label">Tepat Waktu ≤8 Sem</div><div class="sc-value success">1,831</div><div class="sc-sub">dari total lulusan</div></div>
+    <div class="stat-card"><div class="sc-row"><div class="sc-icon ic-warning">⏱</div><span class="trend trend-warn">17.5%</span></div><div class="sc-label">Terlambat 9–10 Sem</div><div class="sc-value warning">412</div></div>
+    <div class="stat-card"><div class="sc-row"><div class="sc-icon ic-danger">⛔</div><span class="trend trend-down">4.5%</span></div><div class="sc-label">Terlambat &gt;10 Sem</div><div class="sc-value danger">105</div></div>
+  </div>
+  <div class="charts-row">
+    <div class="chart-card"><div class="cc-title">Tren Kelulusan per Tahun</div><div class="cc-sub">Tepat waktu vs terlambat</div><div class="cc-wrap"><canvas id="cGrad"></canvas></div></div>
+    <div class="chart-card"><div class="cc-title">KTW per Fakultas 2023</div><div class="cc-sub">Persentase tepat waktu</div><div class="cc-wrap"><canvas id="cFak"></canvas></div></div>
+  </div>
+  <div class="table-card">
+    <div class="th"><div class="th-title">Rekap per Prodi</div><div class="th-acts"><select class="fsel"><option>Semua Fakultas</option></select></div></div>
+    <div style="overflow-x:auto">
+    <table><thead><tr><th>Program Studi</th><th>Fakultas</th><th>Total</th><th>Tepat Waktu</th><th>Terlambat</th><th>%</th></tr></thead>
+    <tbody>
+      <tr><td><b>Teknik Informatika</b></td><td>Teknik</td><td>142</td><td>119</td><td>23</td><td><span class="chip chip-sm chip-success">83.8%</span></td></tr>
+      <tr><td><b>Manajemen</b></td><td>Ekonomi &amp; Bisnis</td><td>210</td><td>155</td><td>55</td><td><span class="chip chip-sm chip-warning">73.8%</span></td></tr>
+      <tr><td><b>Ilmu Hukum</b></td><td>Hukum</td><td>188</td><td>160</td><td>28</td><td><span class="chip chip-sm chip-success">85.1%</span></td></tr>
+      <tr><td><b>Matematika</b></td><td>FMIPA</td><td>76</td><td>51</td><td>25</td><td><span class="chip chip-sm chip-warning">67.1%</span></td></tr>
+      <tr><td><b>Komunikasi</b></td><td>FISIP</td><td>134</td><td>107</td><td>27</td><td><span class="chip chip-sm chip-success">79.9%</span></td></tr>
+    </tbody></table>
+    </div>
+    <div class="pag"><button class="pg active">1</button><button class="pg">2</button><span class="pg-info">1–5 dari 42 prodi</span></div>
+  </div>
+</div>
+
+</div><!-- /content -->
+</main>
+
+</div><!-- /appWrapper -->
+
+<script>
+/* ═══════════════════════════════════════
+   DATA — identical to v2_3
+═══════════════════════════════════════ */
+const DOSEN=[
+  {id:'001',nm:'Dr. Ahmad Fauzi, M.Si.',ini:'AF',nip:'197204152001121001',fak:'FMIPA',prodi:'Matematika',pend:'S3',inst:'ITB Bandung',jabfung:'Lektor Kepala',gol:'IV/b',masa:'18 tahun',status:'Normal',sks:'9 SKS',pub:'3 Jurnal',email:'ahmad.fauzi@unila.ac.id',telp:'081234567890',bidang:'Analisis Real & Kalkulus',rw:[{c:'g',t:'Kenaikan Jabfung ke Lektor Kepala',m:'2018'},{c:'',t:'Lulus S3 — ITB',m:'2005'}]},
+  {id:'002',nm:'Siti Rahayu, S.Pd.',ini:'SR',nip:'199001202021122002',fak:'FKIP',prodi:'Pendidikan Biologi',pend:'S1',inst:'UNILA',jabfung:'Belum Ada',gol:'III/a',masa:'3 tahun',status:'Perhatian',sks:'6 SKS',pub:'0 Jurnal',email:'siti.rahayu@unila.ac.id',telp:'082345678901',bidang:'Pendidikan Biologi',rw:[{c:'r',t:'Belum ada jabatan fungsional',m:'3 tahun bertugas'},{c:'w',t:'Pendidikan masih S1',m:'Perlu segera S2'}]},
+  {id:'003',nm:'Budi Santoso, M.Eng.',ini:'BS',nip:'198503152010121003',fak:'Teknik',prodi:'Teknik Mesin',pend:'S2',inst:'UGM',jabfung:'Asisten Ahli',gol:'III/b',masa:'5 tahun',status:'Normal',sks:'6 SKS',pub:'1 Jurnal',email:'budi.santoso@unila.ac.id',telp:'083456789012',bidang:'Termodinamika',rw:[{c:'g',t:'Diangkat Asisten Ahli',m:'2021'}]},
+  {id:'004',nm:'Dewi Kurniawati, M.Sc.',ini:'DK',nip:'199205102019122004',fak:'Ekonomi & Bisnis',prodi:'Manajemen',pend:'S2',inst:'UI Jakarta',jabfung:'Belum Ada',gol:'III/a',masa:'2.5 tahun',status:'Peringatan',sks:'8 SKS',pub:'0 Jurnal',email:'dewi.k@unila.ac.id',telp:'084567890123',bidang:'Manajemen Keuangan',rw:[{c:'w',t:'Jabfung mendekati batas 2 tahun',m:'Sisa ±6 bulan'}]},
+  {id:'005',nm:'Prof. Hendra Wijaya, Ph.D.',ini:'HW',nip:'196801101992031005',fak:'Hukum',prodi:'Ilmu Hukum',pend:'S3',inst:'Leiden University',jabfung:'Profesor',gol:'IV/e',masa:'24 tahun',status:'Normal',sks:'12 SKS',pub:'5 Jurnal',email:'hendra.w@unila.ac.id',telp:'085678901234',bidang:'Hukum Tata Negara',rw:[{c:'g',t:'Dikukuhkan sebagai Profesor',m:'2015'},{c:'g',t:'Lulus Ph.D. — Leiden',m:'2000'}]},
+  {id:'006',nm:'Rina Susanti, M.Hum.',ini:'RS',nip:'198002202009122006',fak:'FISIP',prodi:'Sosiologi',pend:'S2',inst:'UNPAD',jabfung:'Lektor',gol:'III/c',masa:'11 tahun',status:'Perlu S3',sks:'8 SKS',pub:'2 Jurnal',email:'rina.s@unila.ac.id',telp:'086789012345',bidang:'Sosiologi Pendidikan',rw:[{c:'w',t:'10+ tahun tanpa S3',m:'Segera lanjutkan studi'}]},
+  {id:'007',nm:'Agus Prasetyo, M.T.',ini:'AP',nip:'199107152019121007',fak:'Teknik',prodi:'Teknik Sipil',pend:'S2',inst:'ITS',jabfung:'Belum Ada',gol:'III/a',masa:'2.8 tahun',status:'Peringatan',sks:'6 SKS',pub:'0 Jurnal',email:'agus.p@unila.ac.id',telp:'087890123456',bidang:'Teknik Struktur',rw:[{c:'w',t:'Jabfung sisa ±2 bulan',m:'Tindak lanjut diperlukan'}]},
+  {id:'008',nm:'Nining Hartati, M.Pd.',ini:'NH',nip:'198611052014122008',fak:'FKIP',prodi:'Pendidikan IPA',pend:'S2',inst:'UNJ',jabfung:'Asisten Ahli',gol:'III/b',masa:'7 tahun',status:'Pantau S3',sks:'8 SKS',pub:'1 Jurnal',email:'nining.h@unila.ac.id',telp:'088901234567',bidang:'Pembelajaran IPA',rw:[{c:'w',t:'Sedang S3 tahun ke-2',m:'UNJ Jakarta'}]}
+];
+const MHS=[
+  {npm:'2021012001',nm:'Rizky Pratama',ini:'RP',fak:'Teknik',prodi:'Teknik Informatika',ang:'2021',sem:6,ipk:3.72,sks:96,status:'Normal',email:'rizky.p@student.unila.ac.id',pa:'Dr. Ahmad Fauzi',ta:'Sistem Rekomendasi ML',n1:'A',n2:'A',n3:'B+',rw:[{c:'g',t:'IPK stabil 3.7+ sejak sem 1',m:''},{c:'g',t:'Juara 3 Hackathon Nasional 2023',m:'Bandung'}]},
+  {npm:'2020033044',nm:'Anisa Putri',ini:'AP',fak:'Ekonomi & Bisnis',prodi:'Manajemen',ang:'2020',sem:8,ipk:1.85,sks:96,status:'SP2',email:'anisa.p@student.unila.ac.id',pa:'Dewi Kurniawati',ta:'Belum mulai',n1:'D',n2:'C',n3:'D',rw:[{c:'r',t:'Menerima SP2 — IPK 1.85',m:'Semester 8'},{c:'w',t:'Menerima SP1 — IPK 1.90',m:'Semester 5'}]},
+  {npm:'2022011089',nm:'Fajar Nugroho',ini:'FN',fak:'FMIPA',prodi:'Matematika',ang:'2022',sem:4,ipk:2.95,sks:64,status:'Normal',email:'fajar.n@student.unila.ac.id',pa:'-',ta:'Belum mulai',n1:'B+',n2:'B',n3:'A-',rw:[{c:'g',t:'IPK baik di semester 4',m:'2024'}]},
+  {npm:'2020055012',nm:'Lestari Dewi',ini:'LD',fak:'Hukum',prodi:'Ilmu Hukum',ang:'2020',sem:8,ipk:3.41,sks:108,status:'Normal',email:'lestari.d@student.unila.ac.id',pa:'Prof. Hendra Wijaya',ta:'Analisis Kebijakan UU Cipta Kerja',n1:'A-',n2:'A',n3:'B+',rw:[{c:'g',t:'Sidang Skripsi Agustus 2024',m:''},{c:'g',t:'Lulus ujian komprehensif',m:'2024'}]},
+  {npm:'2021044077',nm:'Bagas Surya',ini:'BGS',fak:'Teknik',prodi:'Teknik Sipil',ang:'2021',sem:5,ipk:1.70,sks:48,status:'SP1',email:'bagas.s@student.unila.ac.id',pa:'Agus Prasetyo',ta:'Belum mulai',n1:'D',n2:'C-',n3:'D+',rw:[{c:'r',t:'Menerima SP1 — IPK 1.70',m:'Semester 5'},{c:'w',t:'IPK turun sejak sem 3',m:''}]},
+  {npm:'2020022019',nm:'Maya Sari',ini:'MS',fak:'FISIP',prodi:'Ilmu Komunikasi',ang:'2020',sem:8,ipk:2.10,sks:100,status:'Perhatian',email:'maya.s@student.unila.ac.id',pa:'Rina Susanti',ta:'Komunikasi Politik Media Sosial',n1:'C+',n2:'B-',n3:'C',rw:[{c:'w',t:'IPK di bawah 2.5',m:'Semester 8'}]},
+  {npm:'2023001055',nm:'Dimas Aditya',ini:'DA',fak:'Kedokteran',prodi:'Kedokteran',ang:'2023',sem:2,ipk:3.55,sks:24,status:'Normal',email:'dimas.a@student.unila.ac.id',pa:'-',ta:'Belum mulai',n1:'A',n2:'A-',n3:'B+',rw:[{c:'g',t:'IPK sangat baik semester awal',m:'2024'}]}
+];
+const NOTIFS=[
+  {id:1,ic:'🚨',t:'d',title:'SP2: 2 Mahasiswa Risiko DO',body:'Anisa Putri & Yusuf Ramadhan (Sem 8) IPK < 2.0.',time:'5 menit lalu',unread:true,cat:'all'},
+  {id:2,ic:'⚠️',t:'w',title:'Alert Jabfung: Agus Prasetyo',body:'Batas 2 tahun jabfung tersisa ±2 bulan.',time:'30 menit lalu',unread:true,cat:'alert'},
+  {id:3,ic:'📊',t:'b',title:'Laporan Bulanan Siap',body:'Laporan monitoring Juni 2024 siap diunduh.',time:'2 jam lalu',unread:true,cat:'alert'},
+  {id:4,ic:'✅',t:'g',title:'KTW Naik ke 78%',body:'Mendekati target nasional 80%. Kenaikan +2% dari 2022.',time:'Kemarin',unread:true,cat:'all'},
+  {id:5,ic:'🔄',t:'b',title:'Sinkronisasi Selesai',body:'SIAKAD, Sister, PDDIKTI diperbarui sukses.',time:'Kemarin',unread:false,cat:'alert'}
+];
+
+/* ═══════════════════════════════════════
+   CHIP HELPERS
+═══════════════════════════════════════ */
+function statusChip(s){
+  const m={Normal:'chip-success',Perhatian:'chip-danger',Peringatan:'chip-warning','Perlu S3':'chip-warning','Pantau S3':'chip-info',SP1:'chip-danger',SP2:'chip-danger'};
+  return `<span class="chip chip-sm ${m[s]||'chip-gray'}">${s}</span>`;
+}
+function pendChip(p){
+  return `<span class="chip chip-sm ${p==='S3'?'chip-success':p==='S2'?'chip-brand':'chip-danger'}">${p}</span>`;
+}
+function ipkColor(v){return v<2?'var(--danger)':v<3?'var(--warning)':'var(--success)'}
+
+/* ═══════════════════════════════════════
+   RENDER TABLES
+═══════════════════════════════════════ */
+function renderTables(){
+  document.getElementById('tbDosen').innerHTML=DOSEN.map((d,i)=>`
+    <tr class="row" onclick="openDosen(${i})">
+      <td style="color:var(--gray-400);font-size:11.5px">${d.id}</td>
+      <td><b style="color:var(--gray-900)">${d.nm}</b><span class="hint">👆 Lihat Profil Lengkap</span></td>
+      <td style="color:var(--gray-600)">${d.fak}</td>
+      <td>${pendChip(d.pend)}</td>
+      <td style="color:var(--gray-600)">${d.jabfung}</td>
+      <td style="color:var(--gray-600)">${d.masa}</td>
+      <td>${statusChip(d.status)}</td>
+    </tr>`).join('');
+
+  const cm={Perhatian:'chip-danger',Peringatan:'chip-warning','Perlu S3':'chip-warning','Pantau S3':'chip-info'};
+  document.getElementById('tbAnalysis').innerHTML=DOSEN.filter(d=>d.status!=='Normal').map((d,i)=>`
+    <tr class="row" onclick="openDosen(${DOSEN.indexOf(d)})">
+      <td style="color:var(--gray-400)">${i+1}</td>
+      <td><b style="color:var(--gray-900)">${d.nm}</b><span class="hint">👆 Profil</span></td>
+      <td style="color:var(--gray-600)">${d.fak}</td>
+      <td style="color:var(--gray-600)">${d.masa}</td>
+      <td>${pendChip(d.pend)}</td>
+      <td><span class="chip chip-sm ${cm[d.status]||'chip-gray'}">${d.status}</span></td>
+    </tr>`).join('');
+
+  document.getElementById('tbAct').innerHTML=DOSEN.slice(0,4).map((d,i)=>`
+    <tr class="row" onclick="openDosen(${i})">
+      <td><b style="color:var(--gray-900)">${d.nm}</b><span class="hint">👆 Profil</span></td>
+      <td style="color:var(--gray-600)">Genap 23/24</td>
+      <td style="color:var(--gray-600)">${d.bidang}</td>
+      <td style="color:var(--gray-600)">${d.sks}</td>
+      <td><span class="chip chip-sm ${parseInt(d.pub)>2?'chip-success':'chip-gray'}">${d.pub}</span></td>
+    </tr>`).join('');
+
+  document.getElementById('tbMhs').innerHTML=MHS.map((m,i)=>`
+    <tr class="row" onclick="openMhs(${i})">
+      <td style="color:var(--gray-400);font-size:11.5px">${m.npm}</td>
+      <td><b style="color:var(--gray-900)">${m.nm}</b><span class="hint">👆 Profil Lengkap</span></td>
+      <td style="color:var(--gray-600)">${m.prodi}</td>
+      <td style="color:var(--gray-600)">${m.sem}</td>
+      <td style="font-weight:700;color:${ipkColor(m.ipk)}">${m.ipk.toFixed(2)}</td>
+      <td>${statusChip(m.status)}</td>
+    </tr>`).join('');
+
+  const wR=m=>`
+    <tr class="row" onclick="openMhs(${MHS.indexOf(m)})">
+      <td style="color:var(--gray-400)">${m.npm}</td>
+      <td><b style="color:var(--gray-900)">${m.nm}</b><span class="hint">👆 Profil</span></td>
+      <td style="color:var(--gray-600)">${m.prodi}</td>
+      <td style="color:var(--gray-600)">${m.sem}</td>
+      <td style="font-weight:700;color:var(--danger)">${m.ipk.toFixed(2)}</td>
+      <td style="color:var(--gray-600)">${m.sks}</td>
+      <td>${statusChip(m.status)}</td>
+    </tr>`;
+  document.getElementById('tbSP1').innerHTML=MHS.filter(m=>m.status==='SP1').map(wR).join('');
+  document.getElementById('tbSP2').innerHTML=MHS.filter(m=>m.status==='SP2').map(wR).join('');
+}
+
+/* ═══════════════════════════════════════
+   MODAL DOSEN
+═══════════════════════════════════════ */
+function openDosen(i){
+  const d=DOSEN[i],pN=parseInt(d.pub)||0,sN=parseInt(d.sks)||0;
+  document.getElementById('mHead').innerHTML=`
+    <div class="m-av">${d.ini}</div>
+    <div style="flex:1">
+      <div class="m-name">${d.nm}</div>
+      <div class="m-sub">NIP: ${d.nip} · ${d.prodi} · Fak. ${d.fak}</div>
+      <div class="m-chips">${pendChip(d.pend)}<span class="chip chip-sm chip-info">${d.jabfung}</span>${statusChip(d.status)}</div>
+    </div>
+    <div class="m-close" onclick="closeModal()">✕</div>`;
+  document.getElementById('mBody').innerHTML=`
+    <div class="m-sec"><div class="m-sec-title">Informasi Akademik</div>
+      <div class="i2">
+        <div><div class="ilabel">NIP</div><div class="ivalue">${d.nip}</div></div>
+        <div><div class="ilabel">Golongan</div><div class="ivalue">${d.gol}</div></div>
+        <div><div class="ilabel">Masa Kerja</div><div class="ivalue">${d.masa}</div></div>
+        <div><div class="ilabel">Institusi</div><div class="ivalue">${d.inst}</div></div>
+        <div><div class="ilabel">Bidang Keahlian</div><div class="ivalue">${d.bidang}</div></div>
+        <div><div class="ilabel">Email</div><div class="ivalue">${d.email}</div></div>
+      </div>
+    </div>
+    <div class="m-sec"><div class="m-sec-title">Kinerja</div>
+      <div class="prog-w"><div class="prog-l"><span>Beban Mengajar</span><span>${sN}/12 SKS</span></div><div class="prog-t"><div class="prog-f" style="width:${Math.min(sN/12*100,100)}%"></div></div></div>
+      <div class="prog-w"><div class="prog-l"><span>Publikasi</span><span>${pN}/5 target</span></div><div class="prog-t"><div class="prog-f ${pN>=3?'g':pN>=1?'w':'r'}" style="width:${Math.min(pN/5*100,100)}%"></div></div></div>
+    </div>
+    <div class="m-sec"><div class="m-sec-title">Riwayat & Catatan</div>
+      <div class="tl">${d.rw.map(r=>`<div class="tl-i"><div class="tl-d ${r.c}"></div><div><div class="tl-title">${r.t}</div><div class="tl-meta">${r.m}</div></div></div>`).join('')}</div>
+    </div>`;
+  openModal();
+}
+
+/* ═══════════════════════════════════════
+   MODAL MAHASISWA
+═══════════════════════════════════════ */
+function openMhs(i){
+  const m=MHS[i],c=ipkColor(m.ipk);
+  document.getElementById('mHead').innerHTML=`
+    <div class="m-av mhs">${m.ini}</div>
+    <div style="flex:1">
+      <div class="m-name">${m.nm}</div>
+      <div class="m-sub">NPM: ${m.npm} · ${m.prodi} · Angkatan ${m.ang}</div>
+      <div class="m-chips"><span class="chip chip-sm chip-info">Semester ${m.sem}</span><span class="chip chip-sm chip-gray">${m.sks} SKS</span>${statusChip(m.status)}</div>
+    </div>
+    <div class="m-close" onclick="closeModal()">✕</div>`;
+  document.getElementById('mBody').innerHTML=`
+    <div class="m-sec"><div class="m-sec-title">Data Akademik</div>
+      <div class="i2">
+        <div><div class="ilabel">IPK</div><div class="ivalue" style="font-size:22px;font-weight:700;color:${c}">${m.ipk.toFixed(2)}</div></div>
+        <div><div class="ilabel">SKS Lulus</div><div class="ivalue">${m.sks} SKS</div></div>
+        <div><div class="ilabel">Dosen PA</div><div class="ivalue">${m.pa}</div></div>
+        <div><div class="ilabel">TA / Skripsi</div><div class="ivalue">${m.ta}</div></div>
+        <div><div class="ilabel">Email</div><div class="ivalue">${m.email}</div></div>
+      </div>
+    </div>
+    <div class="m-sec"><div class="m-sec-title">Progress Studi</div>
+      <div class="prog-w"><div class="prog-l"><span>IPK</span><span>${m.ipk.toFixed(2)}/4.00</span></div><div class="prog-t"><div class="prog-f ${m.ipk>=3?'g':m.ipk>=2?'w':'r'}" style="width:${m.ipk/4*100}%"></div></div></div>
+      <div class="prog-w"><div class="prog-l"><span>SKS Lulus</span><span>${m.sks}/144</span></div><div class="prog-t"><div class="prog-f" style="width:${Math.min(m.sks/144*100,100)}%"></div></div></div>
+      <div class="prog-w"><div class="prog-l"><span>Semester</span><span>${m.sem}/8 ideal</span></div><div class="prog-t"><div class="prog-f ${m.sem>8?'w':''}" style="width:${Math.min(m.sem/8*100,100)}%"></div></div></div>
+    </div>
+    <div class="m-sec"><div class="m-sec-title">Nilai MK Terbaru</div>
+      <div class="i2">
+        <div><div class="ilabel">MK Wajib 1</div><div class="ivalue">${m.n1}</div></div>
+        <div><div class="ilabel">MK Wajib 2</div><div class="ivalue">${m.n2}</div></div>
+        <div><div class="ilabel">MK Pilihan</div><div class="ivalue">${m.n3}</div></div>
+      </div>
+    </div>
+    <div class="m-sec"><div class="m-sec-title">Riwayat & Catatan</div>
+      <div class="tl">${m.rw.map(r=>`<div class="tl-i"><div class="tl-d ${r.c}"></div><div><div class="tl-title">${r.t}</div><div class="tl-meta">${r.m}</div></div></div>`).join('')}</div>
+    </div>`;
+  openModal();
+}
+
+function openModal(){document.getElementById('profileModal').classList.add('open')}
+function closeModal(){document.getElementById('profileModal').classList.remove('open')}
+function closeModalOut(e){if(e.target.id==='profileModal')closeModal()}
+
+/* ═══════════════════════════════════════
+   EXPORT
+═══════════════════════════════════════ */
+let expCtx='';
+function openExp(t,d){document.getElementById('expTitle').textContent='Ekspor: '+t;document.getElementById('expDesc').textContent=d;expCtx=t;document.getElementById('exportModal').classList.add('open')}
+function closeExpOut(e){if(e.target.id==='exportModal')document.getElementById('exportModal').classList.remove('open')}
+function doExport(f){
+  document.getElementById('exportModal').classList.remove('open');
+  const L={excel:'Excel (.xlsx)',pdf:'PDF (.pdf)',csv:'CSV (.csv)'};
+  setTimeout(()=>{showToast(`Mengunduh "${expCtx}" → ${L[f]}...`,'info');setTimeout(()=>showToast('File berhasil diunduh!','success'),2000)},250);
+}
+
+/* ═══════════════════════════════════════
+   NOTIF
+═══════════════════════════════════════ */
+let nOpen=false,nTab='all';
+function toggleNotif(){nOpen=!nOpen;document.getElementById('notifPanel').classList.toggle('open',nOpen);if(nOpen)renderNotifs(nTab)}
+function switchNTab(el,t){document.querySelectorAll('.np-tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');nTab=t;renderNotifs(t)}
+function renderNotifs(t){
+  let items=t==='unread'?NOTIFS.filter(n=>n.unread):t==='alert'?NOTIFS.filter(n=>n.cat==='alert'):NOTIFS;
+  const cls={d:'ni-d',w:'ni-w',b:'ni-b',g:'ni-g'};
+  document.getElementById('notifList').innerHTML=items.length?items.map(n=>`
+    <div class="n-item ${n.unread?'unread':''}" onclick="readNotif(${n.id})">
+      <div class="n-ic ${cls[n.t]||'ni-b'}">${n.ic}</div>
+      <div class="n-body" style="flex:1"><strong>${n.title}</strong><p>${n.body}</p><div class="n-time">🕐 ${n.time}</div></div>
+      ${n.unread?`<div class="n-unread-dot"></div>`:''}
+    </div>`).join(''):`<div style="padding:28px;text-align:center;color:var(--gray-400);font-size:12.5px">Tidak ada notifikasi</div>`;
+}
+function readNotif(id){const n=NOTIFS.find(x=>x.id===id);if(n){n.unread=false;updateNC();renderNotifs(nTab)}}
+function markAllRead(){NOTIFS.forEach(n=>n.unread=false);updateNC();renderNotifs(nTab);showToast('Semua notifikasi sudah dibaca','success')}
+function updateNC(){const c=NOTIFS.filter(n=>n.unread).length;document.getElementById('nCount').textContent=c;document.getElementById('notifDot').style.display=c>0?'block':'none'}
+document.addEventListener('click',e=>{if(nOpen&&!e.target.closest('#notifPanel')&&!e.target.closest('#notifBtn')){nOpen=false;document.getElementById('notifPanel').classList.remove('open')}});
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+function showToast(msg,type='info'){
+  const w=document.getElementById('toastWrap'),t=document.createElement('div');
+  const ic={success:'✅',error:'❌',warn:'⚠️',info:'ℹ️'};
+  t.className=`toast ${type}`;t.innerHTML=`<span>${ic[type]}</span><span>${msg}</span>`;
+  w.appendChild(t);requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('show')));
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),350)},3200);
+}
+
+/* ═══════════════════════════════════════
+   REFRESH
+═══════════════════════════════════════ */
+function doRefresh(){
+  const b=document.getElementById('syncBtn');b.classList.add('spin');
+  showToast('Sinkronisasi SIAKAD, Sister, PDDIKTI...','info');
+  setTimeout(()=>{
+    b.classList.remove('spin');
+    const t=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('lastUpdate').textContent=t+' WIB';
+    document.getElementById('mdSyncTime').textContent=t+' WIB';
+    document.getElementById('dashTs').textContent=`Semester Genap 2023/2024 · Sinkronisasi: ${t} WIB`;
+    showToast('Data berhasil diperbarui','success');
+  },1800);
+}
+
+/* ═══════════════════════════════════════
+   NAVIGATION (Navbar + Dropdown + Mobile)
+═══════════════════════════════════════ */
+const PAGE_META = {
+  dashboard:     {title:'Dashboard',            bc:'Beranda',                     dd:null},
+  dosenData:     {title:'Data Dosen',           bc:'Beranda › Dosen › <b>Data</b>', dd:'dd-dosen'},
+  dosenAnalysis: {title:'Analisis Dosen',       bc:'Beranda › Dosen › <b>Analisis</b>', dd:'dd-dosen'},
+  dosenActivity: {title:'Aktivitas Dosen',      bc:'Beranda › Dosen › <b>Aktivitas</b>', dd:'dd-dosen'},
+  mahasiswaData: {title:'Data Mahasiswa',       bc:'Beranda › <b>Mahasiswa</b>',    dd:'dd-mhs'},
+  earlyWarning:  {title:'Early Warning DO',     bc:'Beranda › Mahasiswa › <b>EWS</b>', dd:'dd-mhs'},
+  kelulusan:     {title:'Kelulusan Tepat Waktu',bc:'Beranda › Mahasiswa › <b>KTW</b>', dd:'dd-mhs'},
+};
+
+function showPage(id, el, isMobile=false){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+
+  const meta = PAGE_META[id];
+  document.getElementById('sbTitle').textContent = meta.title;
+  document.getElementById('sbBc').innerHTML = meta.bc;
+
+  // Desktop nav active states
+  document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.nav-dd').forEach(d=>d.classList.remove('active-group'));
+  document.querySelectorAll('.dd-item').forEach(d=>d.classList.remove('active'));
+
+  if(id==='dashboard'){
+    document.getElementById('nl-dashboard').classList.add('active');
+  } else {
+    if(meta.dd){
+      document.getElementById(meta.dd).classList.add('active-group');
+      const di = document.getElementById('di-'+id);
+      if(di) di.classList.add('active');
+    }
+  }
+
+  // Mobile
+  document.querySelectorAll('.md-item').forEach(m=>m.classList.remove('active'));
+  const mdItem = document.getElementById('md-'+id);
+  if(mdItem) mdItem.classList.add('active');
+
+  // Close dropdowns
+  document.querySelectorAll('.nav-dd').forEach(d=>d.classList.remove('open'));
+  if(isMobile) closeDrawer();
+
+  // Close notif if open
+  if(nOpen){nOpen=false;document.getElementById('notifPanel').classList.remove('open')}
+
+  // Init charts lazily
+  if(id==='dosenActivity') initAct();
+  if(id==='kelulusan') initKTW();
+}
+
+/* Dropdown toggle */
+function toggleDropdown(id){
+  const dd = document.getElementById(id);
+  const isOpen = dd.classList.contains('open');
+  document.querySelectorAll('.nav-dd').forEach(d=>d.classList.remove('open'));
+  if(!isOpen) dd.classList.add('open');
+}
+document.addEventListener('click', e=>{
+  if(!e.target.closest('.nav-dd')){
+    document.querySelectorAll('.nav-dd').forEach(d=>d.classList.remove('open'));
+  }
+});
+
+/* Mobile drawer */
+function toggleDrawer(){
+  const d=document.getElementById('mobileDrawer'),h=document.getElementById('hamburger');
+  const open=d.classList.contains('open');
+  d.classList.toggle('open',!open);
+  h.classList.toggle('open',!open);
+}
+function closeDrawer(){
+  document.getElementById('mobileDrawer').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#mobileDrawer')&&!e.target.closest('#hamburger')){
+    closeDrawer();
+  }
+});
+
+/* Warning SP tabs */
+function switchTab(el,w){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');
+  document.getElementById('sp1-c').style.display=w==='sp1'?'block':'none';
+  document.getElementById('sp2-c').style.display=w==='sp2'?'block':'none';
+}
+
+/* ═══════════════════════════════════════
+   AUTH
+═══════════════════════════════════════ */
+function doLogin(){
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('appWrapper').style.display='block';
+  renderTables();initDash();updateNC();
+  const t=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('lastUpdate').textContent=t+' WIB';
+  document.getElementById('mdSyncTime').textContent=t+' WIB';
+  setTimeout(()=>showToast('Selamat datang, Admin UNILA!','success'),500);
+}
+function doLogout(){
+  document.getElementById('loginPage').style.display='flex';
+  document.getElementById('appWrapper').style.display='none';
+  closeDrawer();
+}
+
+/* ═══════════════════════════════════════
+   CHARTS — using official myunila palette
+═══════════════════════════════════════ */
+const F={family:"'Poppins',sans-serif",size:11.5};
+const G='rgba(0,0,0,.05)';
+const PRI='#0B5EA8';
+let ci={};
+Chart.defaults.font.family="'Poppins',sans-serif";
+
+function initDash(){
+  if(ci.d)return;ci.d=true;
+  new Chart(document.getElementById('cDosen'),{type:'doughnut',data:{labels:['S3 (160)','S2 (174)','S1 (14)'],datasets:[{data:[160,174,14],backgroundColor:['#059669',PRI,'#DC2626'],borderWidth:0,hoverOffset:5}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{position:'right',labels:{font:F,padding:13,usePointStyle:true,pointStyle:'circle'}}}}});
+  new Chart(document.getElementById('cDO'),{type:'bar',data:{labels:['Sem 5','Sem 6','Sem 7','Sem 8','Sem 9+'],datasets:[{label:'SP1',data:[7,3,2,0,0],backgroundColor:'rgba(217,119,6,.75)',borderRadius:5},{label:'SP2',data:[0,0,0,5,2],backgroundColor:'rgba(220,38,38,.75)',borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:F}}},scales:{x:{grid:{display:false},ticks:{font:F}},y:{grid:{color:G},ticks:{font:F},beginAtZero:true}}}});
+  new Chart(document.getElementById('cKTW'),{type:'line',data:{labels:['2019','2020','2021','2022','2023'],datasets:[{label:'% Tepat Waktu',data:[71,73,75,76,78],borderColor:PRI,backgroundColor:'rgba(11,94,168,.07)',fill:true,tension:.4,pointBackgroundColor:PRI,pointRadius:4,pointHoverRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:F}}},scales:{x:{grid:{display:false},ticks:{font:F}},y:{grid:{color:G},ticks:{font:F,callback:v=>v+'%'},min:60,max:90}}}});
+}
+function initAct(){
+  if(ci.a)return;ci.a=true;
+  new Chart(document.getElementById('cSKS'),{type:'bar',data:{labels:['Gnjl 21','Gnp 21','Gnjl 22','Gnp 22','Gnjl 23'],datasets:[{label:'Rata-rata SKS',data:[9.2,8.8,9.5,9.1,9.3],backgroundColor:'rgba(11,94,168,.75)',borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:F}}},scales:{x:{grid:{display:false},ticks:{font:F}},y:{grid:{color:G},ticks:{font:F},beginAtZero:true}}}});
+  new Chart(document.getElementById('cPub'),{type:'line',data:{labels:['2019','2020','2021','2022','2023'],datasets:[{label:'Nasional',data:[120,135,148,162,178],borderColor:PRI,tension:.4,fill:false,pointRadius:4},{label:'Internasional',data:[45,52,61,70,84],borderColor:'#D97706',tension:.4,fill:false,pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:F}}},scales:{x:{grid:{display:false},ticks:{font:F}},y:{grid:{color:G},ticks:{font:F},beginAtZero:true}}}});
+}
+function initKTW(){
+  if(ci.k)return;ci.k=true;
+  new Chart(document.getElementById('cGrad'),{type:'bar',data:{labels:['2019','2020','2021','2022','2023'],datasets:[{label:'Tepat Waktu',data:[1560,1672,1720,1788,1831],backgroundColor:'rgba(5,150,105,.75)',borderRadius:4,stack:'s'},{label:'Terlambat',data:[640,590,540,488,517],backgroundColor:'rgba(220,38,38,.5)',borderRadius:4,stack:'s'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:F}}},scales:{x:{grid:{display:false},ticks:{font:F},stacked:true},y:{grid:{color:G},ticks:{font:F},stacked:true,beginAtZero:true}}}});
+  new Chart(document.getElementById('cFak'),{type:'radar',data:{labels:['Teknik','Ekonomi','Hukum','FMIPA','FISIP','FKIP','Kedokteran'],datasets:[{label:'% KTW',data:[80,73,85,67,79,75,91],backgroundColor:'rgba(11,94,168,.1)',borderColor:PRI,pointBackgroundColor:PRI,pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:F}}},scales:{r:{ticks:{font:F,stepSize:20},grid:{color:G},pointLabels:{font:F}}}}});
+}
+</script>
+</body>
+</html>
